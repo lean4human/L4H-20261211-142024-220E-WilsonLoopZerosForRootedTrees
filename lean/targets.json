@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142024-220E-WilsonLoopZerosForRootedTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each rooted tree and each choice of data below, consider its polynomials in the symmetric and antisymmetric Wilson loop combinations. In the ratio variable $z=\\lambda_2/\\lambda_1$, these are\n$$\nP_+(z)=\\frac{H_T(1,z)+H_T(z,1)}{(1-z)^2},\n\\qquad\nP_-(z)=\\frac{H_T(1,z)-H_T(z,1)}{1-z}.\n$$\nThe divisions are exact in the polynomial ring. Does every complex zero of each of $P_+$ and $P_-$ lie on the unit circle?",
+          "title": "The Lee–Yang property for Wilson loop polynomials of rooted trees",
+          "value": "The conjecture asks whether the Lee–Yang property persists for the two planar Wilson loop combinations at every rooted tree, with the physical weights prescribed by the root insertion."
+        },
+        "zh": {
+          "statement": "对下述每棵有根树和每组数据，考虑该树在 Wilson 环路对称组合与反对称组合中产生的多项式。在比值变量 $z=\\lambda_2/\\lambda_1$ 下，它们为\n$$\nP_+(z)=\\frac{H_T(1,z)+H_T(z,1)}{(1-z)^2},\n\\qquad\nP_-(z)=\\frac{H_T(1,z)-H_T(z,1)}{1-z}.\n$$\n上式的除法在多项式环中整除。$P_+$ 和 $P_-$ 的每个复零点是否都在单位圆上？",
+          "title": "Wilson 环路有根树多项式的 Lee–Yang 性质",
+          "value": "猜想检验按根插入确定物理权重后，两种平面 Wilson 环路组合是否在每棵有根树上都保持 Lee–Yang 性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartomeu Fiol",
+          "Jairo Martínez-Montoya",
+          "Alan Rios Fukelman"
+        ],
+        "locator": "Section Three, the conjecture following Equations Three dot Seven and Three dot Eight, on printed pages seventeen and eighteen. The rooted tree expansion is in Equation Three dot Five.",
+        "path": "README.md",
+        "prior_credit": "Fiol, Martínez-Montoya and Rios Fukelman derived the rooted tree expansion, obtained the symmetric one-edge case and reported low-order checks for the two Wilson loop combinations.",
+        "revision": "e5c5497a8a520d7b3f1246f54d9c63e7d451d4f2",
+        "sha256": "b09f0a9528b2e369b7b636e8ff0337d4f4ee2efbc50049dcd5cfe420617d6da4"
+      },
+      "state": "preparing",
+      "target_digest": "2266242606f4a15aaa27de8949fe2fb69a679cc2e9d260e7844f574e29c10465"
+    }
+  }
 }
