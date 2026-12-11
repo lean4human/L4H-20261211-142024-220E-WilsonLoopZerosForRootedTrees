@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be any finite rooted tree with root $r$ and $m\\ge 1$ edges. Choose any orientation of its edges.",
+      "id": "rooted-tree",
+      "lean_fragment": "  ∀ (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]\n    (src tgt : E → V) (root : V),\n    (∀ e : E, src e ≠ tgt e) →\n    Function.Injective (fun e : E => s(src e, tgt e)) →\n    (SimpleGraph.fromEdgeSet (Set.range fun e : E => s(src e, tgt e))).IsTree →\n    0 < Fintype.card E →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a positive integer insertion order $\\ell\\ge 1$ and a multiset of $m$ integer edge totals, each at least two. For each assignment of the totals to the edges, write $n_e$ for the total on edge $e$.",
+      "id": "insertion-and-total-multiset",
+      "lean_fragment": "    ∀ (totals : E → ℕ), (∀ e, 2 ≤ totals e) →\n    ∀ insertion : ℕ, 1 ≤ insertion →\n    let sourceEdges (v : V) := Finset.univ.filter (fun e : E => src e = v)\n    let targetEdges (v : V) := Finset.univ.filter (fun e : E => tgt e = v)\n    let degree (v : V) := (sourceEdges v).card + (targetEdges v).card\n    let extraArity (v : V) : ℕ := if v = root then 1 else 0\n    let endpointFactor (a : ℕ) : ℂ :=\n      (Nat.factorial (2 * a) : ℂ) /\n        ((Nat.factorial (a - 1) : ℂ) * (Nat.factorial a : ℂ))\n    let wilsonCorrection (x y : ℂ) : ℂ :=\n      ∑ perm : Equiv.Perm E,\n        let n (e : E) := totals (perm e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sum over each split $1\\le k_e\\le n_e-1$, assigning $k_e$ to the source and $n_e-k_e$ to the target. At vertex $v$, form the list $A_v$ of its incident parts, with the additional entry $\\ell$ at $r$. Write $d_v$ for the degree of $v$ in $T$ and $D_v$ for the sum of the entries of $A_v$.",
+      "id": "splits-and-vertex-exponents",
+      "lean_fragment": "        ∑ k ∈ Fintype.piFinset (fun e : E => Finset.Icc 1 (n e - 1)),\n          let exponent (v : V) :=\n            insertion * extraArity v +\n              (∑ e ∈ sourceEdges v, k e) +\n              (∑ e ∈ targetEdges v, (n e - k e))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a list of positive integers $(a_1,\\ldots,a_h)$ with sum $D$, define the planar correlator factor from the paper by\n$$\n\\mathcal V(a_1,\\ldots,a_h)\n=\\frac{(D-1)!}{(D-h+2)!}\n  \\prod_{i=1}^{h}\\frac{(2a_i)!}{(a_i-1)!\\,a_i!}.\n$$",
+      "id": "correlator-and-edge-factors",
+      "lean_fragment": "    let endpointFactor (a : ℕ) : ℂ :=\n      (Nat.factorial (2 * a) : ℂ) /\n        ((Nat.factorial (a - 1) : ℂ) * (Nat.factorial a : ℂ))\n    let wilsonCorrection (x y : ℂ) : ℂ :=\n      ∑ perm : Equiv.Perm E,\n        let n (e : E) := totals (perm e)\n        ∑ k ∈ Fintype.piFinset (fun e : E => Finset.Icc 1 (n e - 1)),\n          let exponent (v : V) :=\n            insertion * extraArity v +\n              (∑ e ∈ sourceEdges v, k e) +\n              (∑ e ∈ targetEdges v, (n e - k e))\n          let vertexFactor (v : V) : ℂ :=\n            (Nat.factorial (exponent v - 1) : ℂ) /\n              (Nat.factorial (exponent v + 2 - (degree v + extraArity v)) : ℂ)\n          endpointFactor insertion *\n            (∏ e : E, (Nat.choose (2 * n e) (2 * k e) : ℂ) *\n              endpointFactor (k e) * endpointFactor (n e - k e)) *\n            (∏ v : V, vertexFactor v) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the contribution from the first gauge group by\n$$\nH_T(x,y)=\\sum_{\\text{assignments}}\\ \\sum_{\\text{splits}}\n \\left(\\prod_{e}\\binom{2n_e}{2k_e}\\right)\n \\left(\\prod_{v}\\mathcal V(A_v)\\right)\n x^{D_r}\\prod_{v\\ne r}\\bigl(x^{D_v}+(-1)^{d_v}y^{D_v}\\bigr).\n$$\nIn the assignment sum, permute the fixed list of totals among the edges. Repeated totals give the same multiplicity to each distinct assignment. This is the contribution of the chosen rooted tree to the coefficient at the fixed insertion order and formal product of zeta factors in the perturbative expansion, up to a common nonzero scalar. The second gauge group contributes $H_T(y,x)$.",
+      "id": "pinned-colour-and-exchange",
+      "lean_fragment": "          let vertexFactor (v : V) : ℂ :=\n            (Nat.factorial (exponent v - 1) : ℂ) /\n              (Nat.factorial (exponent v + 2 - (degree v + extraArity v)) : ℂ)\n          endpointFactor insertion *\n            (∏ e : E, (Nat.choose (2 * n e) (2 * k e) : ℂ) *\n              endpointFactor (k e) * endpointFactor (n e - k e)) *\n            (∏ v : V, vertexFactor v) *\n            x ^ (exponent root) *\n            (∏ v ∈ Finset.univ.erase root,\n              (x ^ (exponent v) + (-1 : ℂ) ^ (degree v) * y ^ (exponent v)))\n    ∀ z : ℂ,\n      (wilsonCorrection 1 z + wilsonCorrection z 1 = 0 ∨\n        wilsonCorrection 1 z - wilsonCorrection z 1 = 0) → ‖z‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each rooted tree and each choice of data below, consider its polynomials in the symmetric and antisymmetric Wilson loop combinations. In the ratio variable $z=\\lambda_2/\\lambda_1$, these are\n$$\nP_+(z)=\\frac{H_T(1,z)+H_T(z,1)}{(1-z)^2},\n\\qquad\nP_-(z)=\\frac{H_T(1,z)-H_T(z,1)}{1-z}.\n$$\nThe divisions are exact in the polynomial ring. Does every complex zero of each of $P_+$ and $P_-$ lie on the unit circle?",
+      "id": "symmetric-quotient",
+      "lean_fragment": "    ∀ z : ℂ,\n      (wilsonCorrection 1 z + wilsonCorrection z 1 = 0 ∨\n        wilsonCorrection 1 z - wilsonCorrection z 1 = 0) → ‖z‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each rooted tree and each choice of data below, consider its polynomials in the symmetric and antisymmetric Wilson loop combinations. In the ratio variable $z=\\lambda_2/\\lambda_1$, these are\n$$\nP_+(z)=\\frac{H_T(1,z)+H_T(z,1)}{(1-z)^2},\n\\qquad\nP_-(z)=\\frac{H_T(1,z)-H_T(z,1)}{1-z}.\n$$\nThe divisions are exact in the polynomial ring. Does every complex zero of each of $P_+$ and $P_-$ lie on the unit circle?",
+      "id": "antisymmetric-quotient",
+      "lean_fragment": "    ∀ z : ℂ,\n      (wilsonCorrection 1 z + wilsonCorrection z 1 = 0 ∨\n        wilsonCorrection 1 z - wilsonCorrection z 1 = 0) → ‖z‖ = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5c5497a8a520d7b3f1246f54d9c63e7d451d4f2",
+  "reading": {
+    "en": {
+      "contribution": "The registration fixes the coefficient of a single rooted tree by its insertion order and multiset of edge totals, then formalizes the unit-circle claim for both Wilson loop combinations.",
+      "credit": "Bartomeu Fiol, Jairo Martínez-Montoya and Alan Rios Fukelman proposed the conjecture, derived the rooted-tree expansion, stated the symmetric one-edge result and reported finite-order checks for both combinations.",
+      "motivation": "Low-order Wilson loop expansions led the authors to ask whether both combinations have the Lee–Yang property for every rooted tree with the physical weights of the root insertion.",
+      "statement": "For each rooted tree and each choice of data below, consider its polynomials in the symmetric and antisymmetric Wilson loop combinations. In the ratio variable $z=\\lambda_2/\\lambda_1$, these are\n$$\nP_+(z)=\\frac{H_T(1,z)+H_T(z,1)}{(1-z)^2},\n\\qquad\nP_-(z)=\\frac{H_T(1,z)-H_T(z,1)}{1-z}.\n$$\nThe divisions are exact in the polynomial ring. Does every complex zero of each of $P_+$ and $P_-$ lie on the unit circle?",
+      "title": "The Lee–Yang property for Wilson loop polynomials of rooted trees"
+    },
+    "zh": {
+      "contribution": "本登记用插入阶数和边总量多重集指定单棵有根树的展开系数，并将两种 Wilson 环路组合的全部复零点位于单位圆的断言形式化。",
+      "credit": "Bartomeu Fiol、Jairo Martínez-Montoya 和 Alan Rios Fukelman 提出猜想、推导有根树展开、说明单边树的对称情形，并报告两种组合的有限阶检验。",
+      "motivation": "原作者在 Wilson 环路的低阶展开中观察到单位圆零点，进而询问按根插入确定权重后，两种组合是否对每棵有根树都具有 Lee–Yang 性质。",
+      "statement": "对下述每棵有根树和每组数据，考虑该树在 Wilson 环路对称组合与反对称组合中产生的多项式。在比值变量 $z=\\lambda_2/\\lambda_1$ 下，它们为\n$$\nP_+(z)=\\frac{H_T(1,z)+H_T(z,1)}{(1-z)^2},\n\\qquad\nP_-(z)=\\frac{H_T(1,z)-H_T(z,1)}{1-z}.\n$$\n上式的除法在多项式环中整除。$P_+$ 和 $P_-$ 的每个复零点是否都在单位圆上？",
+      "title": "Wilson 环路有根树多项式的 Lee–Yang 性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142024-220E-WilsonLoopZerosForRootedTrees",
+  "review_scope": {
+    "boundary_cases": "A single edge and insertion order one are included. The interaction correction in Equation Three dot Five starts at one edge. The exact divisions only remove factors vanishing at ratio one.",
+    "correspondence": {
+      "conclusion": "Every complex zero of each of the two polynomials must lie on the unit circle in the plane of the second coupling divided by the first.",
+      "correspondence": "At fixed edge total multiset and insertion order the terms are homogeneous of the same degree. The common nonzero normalization and division by factors vanishing only at ratio one preserve the root-location assertion.",
+      "definitions": "Equation Two dot Fifteen supplies the vertex weights. Equation Three dot Five fixes the first gauge-group coupling at the root and uses the parity-weighted two-colour factor at each other vertex.",
+      "hypotheses": "The expansion ranges over finite rooted trees with at least one edge, positive integer insertion orders, integer edge totals from two onward, and all positive complementary splits.",
+      "reviewer": "site-review-ylUp1vBmRKXuHuX2WQKoc9pBW7qGhESTdXD76L9dwQU",
+      "scope": "The registered conjecture is the per-rooted-tree Wilson loop question in Section Three. The two free-energy conjectures in Section Two concern other polynomials.",
+      "source_statement": "Immediately after Equations Three dot Seven and Three dot Eight the original authors ask whether the polynomials generated by every rooted tree in the two Wilson loop combinations have unit-circle zeros."
+    },
+    "dependencies": "The correspondence uses the quoted correlator and Wilson loop equations, finite permutation sums and elementary polynomial factorization. The target imports only Mathlib.",
+    "domains": "Finite vertex and edge types describe a connected acyclic simple graph with a chosen root. Insertions, totals and splits are natural numbers and the ratio is complex.",
+    "nonvacuity": "A two-vertex, one-edge tree with total two and insertion one meets the assumptions. At ratio zero the first gauge-group evaluation is positive and the swapped evaluation vanishes.",
+    "preparer": "site-publication-e5c5497a8a520d7b3f1246f54d9c63e7d451d4f2",
+    "reviewer": "site-review-ylUp1vBmRKXuHuX2WQKoc9pBW7qGhESTdXD76L9dwQU",
+    "source_sha256": "b09f0a9528b2e369b7b636e8ff0337d4f4ee2efbc50049dcd5cfe420617d6da4",
+    "target_digest": "2266242606f4a15aaa27de8949fe2fb69a679cc2e9d260e7844f574e29c10465"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartomeu Fiol",
+      "Jairo Martínez-Montoya",
+      "Alan Rios Fukelman"
+    ],
+    "locator": "Section Three, the conjecture following Equations Three dot Seven and Three dot Eight, on printed pages seventeen and eighteen. The rooted tree expansion is in Equation Three dot Five.",
+    "path": "README.md",
+    "prior_credit": "Fiol, Martínez-Montoya and Rios Fukelman derived the rooted tree expansion, obtained the symmetric one-edge case and reported low-order checks for the two Wilson loop combinations.",
+    "revision": "e5c5497a8a520d7b3f1246f54d9c63e7d451d4f2",
+    "sha256": "b09f0a9528b2e369b7b636e8ff0337d4f4ee2efbc50049dcd5cfe420617d6da4"
+  },
+  "source_digest": "b09f0a9528b2e369b7b636e8ff0337d4f4ee2efbc50049dcd5cfe420617d6da4",
+  "sources": {
+    "README.md": {
+      "sha256": "b09f0a9528b2e369b7b636e8ff0337d4f4ee2efbc50049dcd5cfe420617d6da4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen SimpleGraph\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]\n    (src tgt : E → V) (root : V),\n    (∀ e : E, src e ≠ tgt e) →\n    Function.Injective (fun e : E => s(src e, tgt e)) →\n    (SimpleGraph.fromEdgeSet (Set.range fun e : E => s(src e, tgt e))).IsTree →\n    0 < Fintype.card E →\n    ∀ (totals : E → ℕ), (∀ e, 2 ≤ totals e) →\n    ∀ insertion : ℕ, 1 ≤ insertion →\n    let sourceEdges (v : V) := Finset.univ.filter (fun e : E => src e = v)\n    let targetEdges (v : V) := Finset.univ.filter (fun e : E => tgt e = v)\n    let degree (v : V) := (sourceEdges v).card + (targetEdges v).card\n    let extraArity (v : V) : ℕ := if v = root then 1 else 0\n    let endpointFactor (a : ℕ) : ℂ :=\n      (Nat.factorial (2 * a) : ℂ) /\n        ((Nat.factorial (a - 1) : ℂ) * (Nat.factorial a : ℂ))\n    let wilsonCorrection (x y : ℂ) : ℂ :=\n      ∑ perm : Equiv.Perm E,\n        let n (e : E) := totals (perm e)\n        ∑ k ∈ Fintype.piFinset (fun e : E => Finset.Icc 1 (n e - 1)),\n          let exponent (v : V) :=\n            insertion * extraArity v +\n              (∑ e ∈ sourceEdges v, k e) +\n              (∑ e ∈ targetEdges v, (n e - k e))\n          let vertexFactor (v : V) : ℂ :=\n            (Nat.factorial (exponent v - 1) : ℂ) /\n              (Nat.factorial (exponent v + 2 - (degree v + extraArity v)) : ℂ)\n          endpointFactor insertion *\n            (∏ e : E, (Nat.choose (2 * n e) (2 * k e) : ℂ) *\n              endpointFactor (k e) * endpointFactor (n e - k e)) *\n            (∏ v : V, vertexFactor v) *\n            x ^ (exponent root) *\n            (∏ v ∈ Finset.univ.erase root,\n              (x ^ (exponent v) + (-1 : ℂ) ^ (degree v) * y ^ (exponent v)))\n    ∀ z : ℂ,\n      (wilsonCorrection 1 z + wilsonCorrection z 1 = 0 ∨\n        wilsonCorrection 1 z - wilsonCorrection z 1 = 0) → ‖z‖ = 1\n",
+    "state": "preparing",
+    "target_digest": "2266242606f4a15aaa27de8949fe2fb69a679cc2e9d260e7844f574e29c10465"
+  },
+  "target_id": "proposition"
+}

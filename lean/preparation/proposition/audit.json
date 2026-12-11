@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single edge with either endpoint as root is permitted. Equation Three dot Five starts the interaction correction at one edge.",
+      "clause": "rooted-tree",
+      "conclusion": "These premises give the finite rooted trees in the Wilson loop expansion. Labels and orientation describe their incidence data.",
+      "definitions": "Looplessness and injectivity into unordered endpoint pairs identify the edge type with the edges of the simple support graph, which must be a tree.",
+      "dependencies": "Uses the Mathlib graph made from unordered endpoint pairs and its tree predicate.",
+      "hypotheses": "Both index types are finite. The root belongs to the vertex type and the edge type has positive cardinality.",
+      "nonvacuity": "Two vertices joined by one edge satisfy the graph premises. A connected tree with an edge has no isolated vertices.",
+      "quantifiers": "Every finite vertex type and edge type with suitable incidence data and every choice of root are included.",
+      "scope_and_credit": "Equation Three dot Five of Fiol, Martínez-Montoya and Rios Fukelman is the expansion over positive-size rooted trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated totals give all distinct assignments the same positive multiplicity, the product of the factorials of the repeated-value counts.",
+      "clause": "insertion-and-total-multiset",
+      "conclusion": "The sum combines every edge assignment contributing the same formal product of zeta factors, at a fixed insertion order.",
+      "definitions": "The edge-indexed list represents a multiset, and permutations of its indices enumerate its assignments to the edges.",
+      "dependencies": "Uses finite permutations. At fixed data, normalization of couplings, rooted automorphism counts and the other coefficient prefactors give common nonzero scalars.",
+      "hypotheses": "There is one entry per edge. All entries meet the lower bound in Equation Three dot Five.",
+      "nonvacuity": "The identity permutation always occurs. Edge totals of two have the unique permitted split index one.",
+      "quantifiers": "Every natural insertion order from one onward and every list of natural edge totals at least two are quantified.",
+      "scope_and_credit": "Equation Three dot Five gives the coefficient for each rooted tree. The conjecture asks about each such tree, with both loop combinations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing an edge exchanges its endpoint parts by replacing the split index with its complement. The split interval and binomial weight are preserved.",
+      "clause": "splits-and-vertex-exponents",
+      "conclusion": "The resulting exponents are the sums of the half-powers of the trace operators at the corresponding vertices, including the inserted trace.",
+      "definitions": "A vertex exponent is the sum of its incident endpoint parts. The positive insertion order contributes an extra part exactly at the root.",
+      "dependencies": "Uses incidence sums and a finite product of integer intervals. Equation Three dot Six illustrates the equivalent complementary orientation.",
+      "hypotheses": "The split index ranges from one through the edge total minus one, so the two endpoint parts are positive.",
+      "nonvacuity": "A total of two supplies the part one at both ends. Inserting order one adds one to the root exponent.",
+      "quantifiers": "For each edge assignment the finite product ranges over all simultaneous split functions on the edges.",
+      "scope_and_credit": "Equations Three dot Four through Three dot Six specify the trace insertion, rooted exponents and edge splits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorial of zero at the lower boundary is one. The root degree stays unchanged when the insertion adds a list entry.",
+      "clause": "correlator-and-edge-factors",
+      "conclusion": "Multiplying the two endpoint factors on each edge and the insertion factor recovers all entry factors. Each edge also supplies its stated binomial coefficient.",
+      "definitions": "The endpoint term is the factorial ratio for each entry. The vertex term uses the sum of entries and the degree plus one extra entry at the root.",
+      "dependencies": "Uses Equation Two dot Fifteen, Equation Three dot Five and factorials and binomial coefficients in Mathlib.",
+      "hypotheses": "All lists used in the target have positive arity and their sum is at least their arity, so every indicated factorial argument is nonnegative.",
+      "nonvacuity": "All binomial coefficients and factorial weights in a valid split are strictly positive as real coefficients.",
+      "quantifiers": "Every vertex of every allowed split contributes a correlator evaluated on its own list of positive parts.",
+      "scope_and_credit": "The source attributes the correlator formula to its reference twenty-eight and cites reference twenty-nine for a later derivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero second coupling only the first-colour terms survive. At zero first coupling the positive root exponent makes the contribution vanish.",
+      "clause": "pinned-colour-and-exchange",
+      "conclusion": "The first group contributes the product of the pinned root monomial and all two-term nonroot factors. The second is obtained by exchanging the couplings.",
+      "definitions": "The root carries only the first coupling to its full exponent. The second coupling term at a nonroot vertex carries the parity sign of its graph degree.",
+      "dependencies": "Uses Equations Two dot Seventeen and Three dot Five and the coupling swap in the opening paragraph of Appendix B.",
+      "hypotheses": "The insertion contributes to the root weight and exponent. The parity sign at each nonroot vertex counts the incident tree edges.",
+      "nonvacuity": "At unit first coupling and zero second coupling every permitted coefficient term is positive, so the first evaluation is nonzero.",
+      "quantifiers": "For each fixed tree and choice of expansion data, both orders of the two coupling arguments are evaluated.",
+      "scope_and_credit": "The original authors derived the pinned-root expansion and specified the coupling swap for the second group in Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the root is a leaf, the other leaf still gives the first factor and exchange symmetry gives the second. The quotient is a polynomial even at ratio one.",
+      "clause": "symmetric-quotient",
+      "conclusion": "The squared difference can add a zero only at ratio one, where the conclusion already holds. The numerator and quotient therefore give equivalent root assertions.",
+      "definitions": "The symmetric numerator adds the two group contributions. Setting the first coupling to one gives a denominator equal to the square of one minus the ratio.",
+      "dependencies": "Uses Equation Three dot Seven and elementary divisibility by the diagonal difference over the complex numbers.",
+      "hypotheses": "A nonroot leaf supplies one factor of the coupling difference in each split term. After adding the swapped term, the quotient by this factor is antisymmetric and hence supplies a second factor.",
+      "nonvacuity": "At ratio zero both numerators are nonzero. In the one-edge example with total two and insertion one the symmetric quotient is a positive constant times one plus the ratio and has a root at negative one.",
+      "quantifiers": "For each fixed tree, insertion and total multiset, every complex zero of the symmetric quotient is required to have unit norm.",
+      "scope_and_credit": "The authors report the symmetric one-edge result and a conditional implication from Conjecture One. The frozen question covers all rooted trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ratio one the implication in the target is true by the unit norm of one, whether or not the quotient vanishes there.",
+      "clause": "antisymmetric-quotient",
+      "conclusion": "The disjunction in the Lean antecedent expresses both independent root requirements. The numerator and quotient have the same zeros away from ratio one.",
+      "definitions": "The antisymmetric numerator subtracts the exchanged contribution. Its denominator is the first power of the coupling difference.",
+      "dependencies": "Uses Equation Three dot Eight, the polynomial factor theorem and the usual norm of complex numbers in Mathlib.",
+      "hypotheses": "The numerator vanishes at equal couplings by its change of sign under exchange. The factor theorem gives exact division.",
+      "nonvacuity": "At ratio zero the numerator is nonzero. In the same one-edge example the antisymmetric quotient is a positive constant times one plus the square of the ratio and has roots at the two imaginary units.",
+      "quantifiers": "For each fixed tree, insertion and total multiset, every complex zero of the antisymmetric quotient is required to have unit norm.",
+      "scope_and_credit": "The original conjecture includes the antisymmetric branch. Page eighteen explains the limit of the symmetric argument and Appendix B supplies finite-order checks.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "494a39d785f71a3b8fe762b6c8c4bda0624af566b2019cf778739961f364184a",
+  "repository": "lean4human/L4H-20261211-142024-220E-WilsonLoopZerosForRootedTrees",
+  "reviewer_operation": "site-review-ylUp1vBmRKXuHuX2WQKoc9pBW7qGhESTdXD76L9dwQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The rooted interaction correction in Equation Three dot Five and the conjecture after Equations Three dot Seven and Three dot Eight together specify the entire assertion. The clauses account for the tree, insertion, total multiset, all complementary splits, the planar correlator and pinned-root factors, the coupling exchange and both complex-root conclusions. At fixed formal zeta product and insertion the degree equals the sum of the totals and the insertion. The assignment sum therefore gives the specified homogeneous coefficient up to a common nonzero factor. The factors removed from the two numerators can only vanish at ratio one, which satisfies the required unit norm. The original free-energy questions and finite-order calculations have separate scopes.",
+  "source_digest": "b09f0a9528b2e369b7b636e8ff0337d4f4ee2efbc50049dcd5cfe420617d6da4",
+  "target_id": "proposition"
+}
